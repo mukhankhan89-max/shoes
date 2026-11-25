@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-cream-canvas: #eadfd2;
+  --color-cream-antique: #e0d2c0;
+  --color-cream-surface: #f2e9dd;
+  --color-cream-dim: #cfc0ae;
+  --color-blush-rose: #eed7d1;
+  --color-blush-soft: #f5ded7;
+  --color-champagne-gold: #c6a15b;
+  --color-burnished-gold: #b38e46;
+  --color-antique-gold-ink: #634810;
+  --color-deep-espresso: #25211e;
+  --color-warm-charcoal: #4a423c;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #eadfd2;
+    color: #25211e;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: rgba(198, 161, 91, 0.2);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Diagonal strikethrough for unavailable EU shoe sizes */
+.size-unavailable {
+  position: relative;
+  overflow: hidden;
+}
+.size-unavailable::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom right,
+    transparent calc(50% - 0.5px),
+    rgba(92, 84, 78, 0.35) 50%,
+    transparent calc(50% + 0.5px)
+  );
+  pointer-events: none;
+}

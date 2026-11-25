@@ -1,0 +1,6 @@
+{
+  "name": "Maison Haute Parure",
+  "description": "Parisian luxury women's footwear boutique specializing in sculpted high heels and artisanal ballet flats.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
